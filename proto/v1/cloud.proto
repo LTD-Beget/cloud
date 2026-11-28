@@ -630,8 +630,14 @@ message ServiceConfiguration {
     // Стоимость за один день в рублях
     double price_day = 2;
 
+    // Полная стоимость за один день в рублях без учёта скидки
+    double full_price_day = 16;
+
     // Стоимость за один месяц в рублях
     double price_month = 3;
+
+    // Полная стоимость за один месяц в рублях без учёта скидки
+    double full_price_month = 17;
 
     // Регион, в котором доступна конфигурация
     string region = 6;
