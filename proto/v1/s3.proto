@@ -98,8 +98,8 @@ message GetQuotaRequest {
 }
 
 message GetQuotaResponse {
-    // Общее количество используемой квоты в MB
-    uint32 used_size = 1;
+    // Общее количество используемой квоты в байтах
+    uint64 used_size = 1;
 }
 
 message ChangeAccessKeyRequest {
@@ -416,8 +416,8 @@ message S3 {
     // Политики доступа CORS
     repeated Cors cors = 5;
 
-    // Используемая квота в MB
-    uint32 quota_used_size = 6;
+    // Используемая квота в байтах
+    uint64 quota_used_size = 6;
 
     // Данные о FTP доступе
     Ftp ftp = 7;
