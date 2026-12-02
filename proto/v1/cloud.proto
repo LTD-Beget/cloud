@@ -500,10 +500,10 @@ message Service {
     double price_month = 8;
 
     // Полная стоимость сервиса за один день в рублях
-    double full_price_day = 32;
+    double full_price_day = 33;
 
     // Полная стоимость сервиса за один месяц в рублях
-    double full_price_month = 33;
+    double full_price_month = 34;
 
     // Информация о конкретном сервисе
     oneof entity {
