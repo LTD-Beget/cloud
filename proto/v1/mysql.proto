@@ -136,6 +136,63 @@ service MysqlService {
             body: "*"
         };
     }
+
+    // Получить сохранённый список IPv4-адресов и подсетей для подключения к инстансу MySQL.
+    rpc getRemoteAccess(GetRemoteAccessRequest) returns (GetRemoteAccessResponse) {
+        option (google.api.http) = {
+            get: "/v1/cloud/mysql/{service_id}/remote-access"
+        };
+    }
+
+    // Заменить список целиком. Пустой список закрывает публичный порт для всех адресов.
+    rpc updateRemoteAccess(UpdateRemoteAccessRequest) returns (UpdateRemoteAccessResponse) {
+        option (google.api.http) = {
+            put: "/v1/cloud/mysql/{service_id}/remote-access",
+            body: "*"
+        };
+    }
+}
+
+message RemoteAccessState {
+    // Одиночный IPv4 возвращается без маски, подсеть возвращается в формате CIDR.
+    repeated string subnet_address = 1;
+}
+
+message GetRemoteAccessRequest {
+    string service_id = 1;
+}
+
+message GetRemoteAccessResponse {
+    RemoteAccessState state = 1;
+}
+
+message UpdateRemoteAccessRequest {
+    string service_id = 1;
+    // Отдельный IPv4 или подсеть в формате CIDR. Адрес без маски означает /32.
+    // 0.0.0.0/0 разрешает подключение с любого IPv4. Подсети в списке не должны пересекаться.
+    repeated string subnet_address = 2;
+}
+
+message UpdateRemoteAccessResponse {
+    oneof result {
+        RemoteAccessState state = 1;
+        Error error = 2;
+    }
+
+    message Error {
+        string message = 1;
+        Code code = 2;
+
+        enum Code {
+            _ = 0;
+            INVALID_STATE = 1;
+            SERVICE_DISABLED = 2;
+            INVALID_SUBNET_ADDRESS = 3;
+            IP_IS_IN_EXISTED_SUBNET = 4;
+            SUBNET_IS_IN_EXISTED_SUBNET = 5;
+            SUBNET_IS_PRIVATE = 6;
+        }
+    }
 }
 
 message GetConfigRequest {
